@@ -6,6 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-11-26
+
+### Added
+
+- The app in Slovak, Hungarian, German, French, Spanish (Spain) and Italian, in every catalog
+  (app, Siri phrases, widget, local-network prompt), following the shared glossary's words and
+  forms of address. They were written by machine and are marked `needs_review` until a native
+  speaker checks them. `scripts/make-catalog.py` reads them from `scripts/translations/<lang>.json`.
+- A ninth App Store screenshot, the welcome screen (`9-welcome`), captioned "Private, on every
+  device" (cs "Soukromě, na všech zařízeních") as in own.audio Podcasts. Debug builds take
+  `-screenshotWordmark book` to hold the rotating word still for it.
+- `scripts/app-store-upload.swift` sends the release notes in `AppStore/<language>/whats_new.txt`
+  ("What's New"), once the app has a released version; App Store Connect refuses them on the
+  first one. `--only <name>` uploads that one screenshot and leaves the others as they are, and
+  a request App Store Connect answers with 401 or 500 is tried again (a POST only after a 401).
+
+### Changed
+
+- Slovak, Hungarian, German, French, Spanish and Italian use the same words as the other own.audio apps and the web: shared sentences read the same, French and Italian use the typographic apostrophe, and the sleep timer, two-factor sign-in and Low Data Mode have one name per language (`scripts/translations/`, catalogs regenerated).
+
+## [1.0.2] - 2026-11-17
+
 ### Added
 
 - Create Account and Sign In on the welcome screen open one sheet for own.audio's hosted
