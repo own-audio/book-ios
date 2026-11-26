@@ -9,6 +9,42 @@
             "state": "translated",
             "value": "Pokračuj v poslechu v ${applicationName}"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hör in ${applicationName} weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sigue escuchando en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reprends l’écoute dans ${applicationName}"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folytasd a hallgatást a(z) ${applicationName} alkalmazásban"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continua ad ascoltare in ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pokračuj v počúvaní v ${applicationName}"
+          }
         }
       }
     },
@@ -18,6 +54,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokračuj v mé knize v ${applicationName}"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Setz mein Buch in ${applicationName} fort"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continúa mi libro en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continue mon livre dans ${applicationName}"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folytasd a könyvemet itt: ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continua il mio libro in ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pokračuj v mojej knihe v ${applicationName}"
           }
         }
       }
@@ -29,6 +101,42 @@
             "state": "translated",
             "value": "Pusť dál mou audioknihu v ${applicationName}"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Spiel mein Hörbuch in ${applicationName} weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reanuda mi audiolibro en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reprends mon livre audio dans ${applicationName}"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folytasd a hangoskönyvemet itt: ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Riprendi il mio audiolibro in ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pusti ďalej moju audioknihu v ${applicationName}"
+          }
         }
       }
     },
@@ -39,6 +147,42 @@
             "state": "translated",
             "value": "Přehraj ${book} v ${applicationName}"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Spiel ${book} in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproduce ${book} en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lis ${book} dans ${applicationName}"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Játszd le: ${book} a(z) ${applicationName} alkalmazásban"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Riproduci ${book} in ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prehraj ${book} v ${applicationName}"
+          }
         }
       }
     },
@@ -48,6 +192,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pusť ${book} v ${applicationName}"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hör ${book} in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escucha ${book} en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Écoute ${book} dans ${applicationName}"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hallgasd meg: ${book} a(z) ${applicationName} alkalmazásban"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ascolta ${book} in ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pusti ${book} v ${applicationName}"
           }
         }
       }

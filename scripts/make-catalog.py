@@ -492,19 +492,36 @@ plurals = {
  "Forward %lld seconds": {"en": {"one": "Forward %lld second", "other": "Forward %lld seconds"}, "cs": {"one": "Vpřed o %lld sekundu", "few": "Vpřed o %lld sekundy", "many": "Vpřed o %lld sekundy", "other": "Vpřed o %lld sekund"}},
 }
 def unit(v): return {"stringUnit": {"state": "translated", "value": v}}
+# Slovak, Hungarian, German, French, Spanish and Italian come from scripts/translations/<lang>.json,
+# keyed by the English like the tables here. They were written by machine, so they stay
+# needs_review until a native speaker checks them; plural keys use each language's CLDR categories.
+import glob, os
+others = {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob("scripts/translations/*.json"))}
+def review(v): return {"stringUnit": {"state": "needs_review", "value": v}}
+def with_others(table, section):
+    for lang, tr in others.items():
+        for key, entry in table.items():
+            value = tr[section].get(key, tr["Localizable"].get(key) if section == "Widgets" else None)
+            if value is None:
+                print(f"{lang}: no {section} translation for {key!r}")
+                continue
+            entry["localizations"][lang] = ({"variations": {"plural": {k: review(v) for k, v in value.items()}}}
+                                            if isinstance(value, dict) else review(value))
+    return table
 strings = {}
 for key, value in cs.items():
     strings[key] = {"localizations": {"cs": unit(value)}}
     if key in ("own.audio", "Audiobookshelf"): strings[key]["shouldTranslate"] = False
 for key, forms in plurals.items():
     strings[key] = {"localizations": {lang: {"variations": {"plural": {k: unit(v) for k, v in f.items()}}} for lang, f in forms.items()}}
-catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
+catalog = {"sourceLanguage": "en", "strings": dict(sorted(with_others(strings, "Localizable").items())), "version": "1.0"}
 json.dump(catalog, open("App/OwnAudioBooks/Localizable.xcstrings", "w"), ensure_ascii=False, indent=2)
 info = {"sourceLanguage": "en", "version": "1.0", "strings": {
     "CFBundleDisplayName": {"localizations": {"en": unit("own.book"), "cs": unit("own.book")}},
     "CFBundleName": {"localizations": {"en": unit("own.book"), "cs": unit("own.book")}},
     "NSLocalNetworkUsageDescription": {"localizations": {"en": unit("Connects to the audiobook server on your local network."), "cs": unit("Připojuje se k audioknižnímu serveru ve vaší místní síti.")}},
 }}
+with_others(info["strings"], "InfoPlist")
 json.dump(info, open("App/OwnAudioBooks/InfoPlist.xcstrings", "w"), ensure_ascii=False, indent=2)
 # Siri phrases (AppShortcutsProvider); ${applicationName} and ${book} are the placeholders.
 shortcuts = {
@@ -514,7 +531,7 @@ shortcuts = {
     "Play ${book} in ${applicationName}": "Přehraj ${book} v ${applicationName}",
     "Listen to ${book} in ${applicationName}": "Pusť ${book} v ${applicationName}",
 }
-json.dump({"sourceLanguage": "en", "version": "1.0", "strings": {k: {"localizations": {"cs": unit(v)}} for k, v in shortcuts.items()}},
+json.dump({"sourceLanguage": "en", "version": "1.0", "strings": with_others({k: {"localizations": {"cs": unit(v)}} for k, v in shortcuts.items()}, "AppShortcuts")},
           open("App/OwnAudioBooks/AppShortcuts.xcstrings", "w"), ensure_ascii=False, indent=2)
 # The widget extension's own strings.
 widget = {
@@ -523,6 +540,6 @@ widget = {
     "Nothing started yet": "Zatím jste nic nezačali",
     "Your last books, a tap away.": "Vaše poslední knihy na jedno klepnutí.",
 }
-json.dump({"sourceLanguage": "en", "version": "1.0", "strings": {k: {"localizations": {"cs": unit(v)}} for k, v in widget.items()}},
+json.dump({"sourceLanguage": "en", "version": "1.0", "strings": with_others({k: {"localizations": {"cs": unit(v)}} for k, v in widget.items()}, "Widgets")},
           open("Widgets/Localizable.xcstrings", "w"), ensure_ascii=False, indent=2)
 print(len(strings), "keys")

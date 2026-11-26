@@ -331,6 +331,65 @@ client's mojibake repair, applied to display only).
   listings on Audiobookshelf's third-party apps page and own.audio's site. v2 leaves draft
   when this app ships on it.
 
+### Narration as the web console has it (planned 2026-11-22)
+
+The hosted service's paid creation features, in the same steps and the same words as the web
+console and the Mac app. The shared spec for every own.audio client is kept with the hosted
+service; what this app needs from it is here. **Wording**: the web console's catalog
+(`own-audio-foss/i18n/strings/generate.json`, public) — copy en + cs from it into
+`scripts/make-catalog.py`, never rephrase; a missing sentence goes into that catalog first.
+Order: B13 → B15 → B14 → B16 → B17. Each phase: package tests, `NarrationTests` + Czech UI
+tests, the live quote test, CHANGELOG, the guide's "Narrating an ebook" section, one commit.
+
+- [ ] **B13: Voice models** (M). On a server whose `GET /api/v2/narration/voice-tiers` answers
+  two or more tiers, the sheet's voice step gets the cards the web shows: name, a **Preview**
+  badge for a Preview model (with "Google may change it or withdraw it" as its hint), "About
+  $X per hour of audio" for the language it is read in, greyed "Not available in this
+  language", and **Listen** when the tier sends a `sample_url` for that language (one sample
+  at a time; the book pauses and is not resumed by itself; the sample never enters Now
+  Playing, history or CarPlay). The default tier is preselected; the voice list is
+  `voices?tier=`; changing the tier clears the voice. `voice_tier` goes into the quote and the
+  job only when the picker is shown — with 0–1 tiers or a 404/501 the sheet is as today.
+  *Files:* `OwnAudioKit/Narration.swift` (`VoiceTier`, `voiceTiers()`, `voices(tier:)`, the
+  quote's new fields), `BookLibrary/BookNarration.swift` (`NarrationOptions.tiers`),
+  `Library/NarrateBookView.swift`. *Tests:* decoding with and without `sample_url` and with an
+  unknown tier id; the no-picker path; tier change clears the voice; live quote per tier.
+- [ ] **B14: Covers** (M). The cover choice after title and author: Make one for me · Describe
+  it (the default brief from `GET /narration/cover-prompt`, editable, Reset) · The book's own
+  cover (when the server accepts `cover_mode=book`) · No cover; "Print the title on the cover";
+  "The cover is free." Later, when the server routes it: **Make a New Cover** on a narrated
+  book's detail, owner only, while free regenerations are left. *Files:* `NarrateBookView.swift`,
+  `BookDetailView.swift`, `Narration.swift`. *Tests:* each mode's multipart fields; `custom`
+  without a brief is not sendable.
+- [ ] **B15: The quote and the refusals** (S). The confirm step in the web's order: Estimated
+  characters, Translation (only when translating), Narration, Voice model, Cover — Free, Total
+  price, then "The price shown is the most you pay. You pay only for what is actually made."
+  and the family's credit as information. Any change re-quotes; no start without a fresh quote;
+  the button is disabled from tap to answer and the job is never retried by itself. Refusals
+  by problem `code`: `insufficient_credit` → "There isn't enough credit in the family for
+  this." (no pointer to where credit is bought — the rule this app already keeps),
+  `daily_cap_reached` with the limit from the answer (never a number in the app),
+  `too_many_jobs`, `email_unverified`, a withdrawn voice model (re-read the tiers, fall back to
+  the default, clear the voice). A failed job says what was charged (`charged_price_cents`:
+  "You have not been charged." or "You were charged {amount} for the part already made…").
+  *Files:* `NarrateBookView.swift`, `NarrationManager.swift`, `OwnAudioSource.sourceError`.
+  *Tests:* each code mapped; failure sentence from the charge.
+- [ ] **B16: Translate an ebook** (M). A second item in the Library's "+": **Translate an
+  Ebook…**, the same sheet with both languages shown and required to differ, the line "The
+  translated audiobook is made for your household's own listening and stays in your library."
+  on the confirm step, and Start Translating. Shown when the server's modules say
+  `book_translation`, or — until it sends that flag — `narration` and `translation` together.
+  When the server's books carry a `language`: the detail shows it, and "Translated from
+  {language}" with the original's translations. Later, when the server has it: **Translate…**
+  on a book narrated here, without uploading it again. *Tests:* the gate; target ≠ source; the
+  notice on the confirm step.
+- [ ] **B17: Store texts and the guide** (S). `AppStore/README.md`'s "The only paid thing … is
+  the optional hosted storage" is no longer true (narration spends credit); reword it and keep
+  narration out of the description as today. `review_notes.txt` unchanged: the review account
+  is on a server without the module. Guide: the voice model, the cover and the price lines.
+  **Review risk:** ordering a paid service with credit bought outside the app; nothing here is
+  sold or linked in the app, and the confirm step names no place to buy credit.
+
 Later: Audiobookshelf upload and podcast libraries (the podcast app), ebooks (never — not an
 audio app), ratings (Audiobookshelf has none; own.audio does not rate books), Plex, Universal
 Links for family invites, Shortcuts in Czech.
@@ -347,7 +406,9 @@ Tracked in the server's `docs/api-v2-plan.md`; the app hides what is missing unt
 4. Bookmarks in `/sync/push`, so a bookmark made in the car offline is not special.
 5. `include=files,chapters` on list pages, or the app relies on the snapshot — it does.
 6. Chapter extraction from M4B/ID3 at upload; until then decision 3.
-7. The narration routes in v2 shape and in the open document, with a `modules` flag.
+7. The narration routes in v2 shape and in the open document, with a `modules` flag. For
+   B13–B16 also: `sample_url` per tier and language, a code (not only English text) on a
+   failed job, a list of the caller's running jobs, `modules.book_translation`, `Book.language`.
 8. Allow-list entries for this app's bundle id and Google client id on every server that should
    offer Apple and Google sign-in.
 

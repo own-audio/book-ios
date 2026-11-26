@@ -25,6 +25,17 @@ final class AppStoreScreenshots: XCTestCase {
 
     func testTakeScreenshots() throws {
         let app = XCUIApplication()
+        // First, the app as it opens for someone with no server at all.
+        app.launchArguments = [
+            "-uiTestReset", "-AppleLanguages", "(\(env["SCREENSHOT_LANGUAGE"]!))", "-AppleLocale", czech ? "cs_CZ" : "en_US",
+            "-screenshotWordmark", "book",
+        ]
+        app.launchChecked()
+        XCTAssertTrue(app.buttons["addServer.signUp"].waitForExistence(timeout: 15))
+        sleep(2)
+        save(app, "9-welcome")
+        app.terminate()
+
         app.launchArguments = [
             "-uiTestReset", "-AppleLanguages", "(\(env["SCREENSHOT_LANGUAGE"]!))", "-AppleLocale", czech ? "cs_CZ" : "en_US",
             "-debugServerHost", env["SERVER_HOST"]!, "-debugServerUser", env["SERVER_USER"] ?? "",

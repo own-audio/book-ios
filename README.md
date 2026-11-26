@@ -43,7 +43,8 @@ Free on the App Store for iPhone and iPad since 12 November 2026; runs on iOS 18
 - Several servers at once; iPad; CarPlay (not yet tried in a car)
 - With own.audio: a family library, importing books from the phone, a library on the phone
   that follows the server's changes
-- English and Czech
+- English and Czech; Slovak, Hungarian, German, French, Spanish and Italian translated by
+  machine, not yet checked by a native speaker
 
 ## Why you can trust it
 
