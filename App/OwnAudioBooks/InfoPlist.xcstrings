@@ -18,37 +18,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         }
@@ -70,37 +70,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "own.book"
           }
         }
@@ -122,37 +122,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Verbindet sich mit dem Hörbuchserver in deinem lokalen Netzwerk."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Se conecta al servidor de audiolibros de tu red local."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Se connecte au serveur de livres audio de votre réseau local."
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Csatlakozik a hangoskönyv-szerverhez a helyi hálózaton."
+            "state": "translated",
+            "value": "Csatlakozik a helyi hálózatán lévő hangoskönyvszerverhez."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Si connette al server di audiolibri nella tua rete locale."
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Pripája sa k serveru audiokníh vo vašej miestnej sieti."
           }
         }

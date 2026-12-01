@@ -12,37 +12,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Noch %@"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Quedan %@"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ restant"
+            "state": "translated",
+            "value": "Il reste %@"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "%@ van hátra"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "%@ rimanenti"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "zostáva %@"
           }
         }
@@ -58,37 +58,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Weiterhören"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Seguir escuchando"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Reprendre l’écoute"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Hallgatás folytatása"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Continua ad ascoltare"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Pokračovať v počúvaní"
           }
         }
@@ -104,37 +104,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Noch nichts begonnen"
+            "state": "translated",
+            "value": "Noch nichts angefangen"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Aún no has empezado nada"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Rien de commencé pour l’instant"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Még nem kezdett el semmit"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Non hai ancora iniziato nulla"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Zatiaľ ste nič nezačali"
           }
         }
@@ -150,37 +150,37 @@
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Deine letzten Bücher, nur einen Tipp entfernt."
+            "state": "translated",
+            "value": "Deine letzten Bücher mit einem Tippen öffnen."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Tus últimos libros, a un toque."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Vos derniers livres, à portée de toucher."
+            "state": "translated",
+            "value": "Vos derniers livres, accessibles d’un toucher."
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Legutóbbi könyvei egy koppintásra."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "I tuoi ultimi libri, a portata di tocco."
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "needs_review",
+            "state": "translated",
             "value": "Vaše posledné knihy na jedno ťuknutie."
           }
         }

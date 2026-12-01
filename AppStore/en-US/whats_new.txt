@@ -1,5 +1,5 @@
-New
-• own.audio Books now speaks Slovak, Hungarian, German, French, Spanish and Italian, as well as English and Czech.
-
 Improved
-• The same words for the same things across the own.audio apps, in every language.
+• Clearer, more natural Slovak, Hungarian, German, French, Spanish and Italian, reviewed text by text.
+
+Fixed
+• "Last used" on the device list reads right in every language.

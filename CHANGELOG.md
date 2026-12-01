@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-01
+
+### Changed
+
+- The Slovak, Hungarian, German, French, Spanish and Italian texts were reviewed string by string
+  against the English, the Czech, the glossary, the places the app shows them and own.audio Music
+  and Podcasts (343 changes: wrong meanings, agreement, setting names that didn't match their
+  switch, one word per concept), and are marked translated. Not yet read by a native speaker.
+  `scripts/make-catalog.py` marks a language left out of `REVIEWED` as `needs_review`.
+
+### Fixed
+
+- "Last used" on a device reads as one phrase in every language, as in own.audio Music; Czech
+  said "před 5 minut".
+- Czech: "Continue from another device" uses the right case ("z jiného zařízení").
+
 ## [1.0.3] - 2026-11-26
 
 ### Added

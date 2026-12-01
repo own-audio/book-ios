@@ -236,7 +236,7 @@ cs = {
  "Continue with Google": "Pokračovat přes Google",
  "Devices": "Zařízení",
  "Google didn't return a sign-in. Try again.": "Google nevrátil přihlášení. Zkuste to znovu.",
- "Last used %@ ago": "Naposledy použito před %@",
+ "Last used %@": "Naposledy použito %@",
  "Continue with Apple": "Pokračovat přes Apple",
  "Sign Out": "Odhlásit",
  "Sign Out Everywhere": "Odhlásit se všude",
@@ -274,12 +274,12 @@ cs = {
 
  # Continuing from another device (B7).
  "%@ got to %@; this device was at %@.": "%@ se dostalo na %@; toto zařízení bylo na %@.",
- "another device": "jiné zařízení",
+ "another device": "jiného zařízení",
  "Another device": "Jiné zařízení",
  "Continue from %@ (%@)": "Pokračovat z %@ (%@)",
  "Continue from %@?": "Pokračovat z %@?",
  "Keep this device's position (%@)": "Zůstat na pozici tohoto zařízení (%@)",
- "there": "tamtud",
+ "there": "jiného zařízení",
 
  # Import from the phone (B8).
  "Add More Files": "Přidat další soubory",
@@ -493,11 +493,13 @@ plurals = {
 }
 def unit(v): return {"stringUnit": {"state": "translated", "value": v}}
 # Slovak, Hungarian, German, French, Spanish and Italian come from scripts/translations/<lang>.json,
-# keyed by the English like the tables here. They were written by machine, so they stay
-# needs_review until a native speaker checks them; plural keys use each language's CLDR categories.
+# keyed by the English like the tables here. They were written by machine and reviewed string by
+# string (not yet by a native speaker); a language left out of REVIEWED is marked needs_review.
+# Plural keys use each language's CLDR categories.
 import glob, os
 others = {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob("scripts/translations/*.json"))}
-def review(v): return {"stringUnit": {"state": "needs_review", "value": v}}
+REVIEWED = {"sk", "hu", "de", "fr", "es", "it"}
+def review(lang, v): return {"stringUnit": {"state": "translated" if lang in REVIEWED else "needs_review", "value": v}}
 def with_others(table, section):
     for lang, tr in others.items():
         for key, entry in table.items():
@@ -505,8 +507,8 @@ def with_others(table, section):
             if value is None:
                 print(f"{lang}: no {section} translation for {key!r}")
                 continue
-            entry["localizations"][lang] = ({"variations": {"plural": {k: review(v) for k, v in value.items()}}}
-                                            if isinstance(value, dict) else review(value))
+            entry["localizations"][lang] = ({"variations": {"plural": {k: review(lang, v) for k, v in value.items()}}}
+                                            if isinstance(value, dict) else review(lang, value))
     return table
 strings = {}
 for key, value in cs.items():

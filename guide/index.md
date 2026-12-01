@@ -74,5 +74,5 @@ buttons only appear on one kind of server.
 - [Source code](https://github.com/own-audio/book-ios) (MPL-2.0)
 
 The app is in English, Czech, Slovak, Hungarian, German, French, Spanish and Italian; it follows
-your iPhone's language. The last six were translated by machine and have not yet been checked by
-a native speaker.
+your iPhone's language. The last six were translated by machine and reviewed string by string, but have
+not yet been checked by a native speaker.

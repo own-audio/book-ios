@@ -1,5 +1,6 @@
-Nové
-• own.audio Books nově mluví slovensky, maďarsky, německy, francouzsky, španělsky a italsky, vedle angličtiny a češtiny.
-
 Vylepšené
-• Stejné věci se ve všech aplikacích own.audio jmenují stejně, v každém jazyce.
+• Srozumitelnější a přirozenější slovenština, maďarština, němčina, francouzština, španělština a italština. Prošli jsme text po textu.
+
+Opravené
+• „Naposledy použito“ v seznamu zařízení se čte správně ve všech jazycích.
+• Otázka, jestli pokračovat z jiného zařízení, je teď správně česky.
