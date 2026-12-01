@@ -1,5 +1,5 @@
-Vylepšené
-• Srozumitelnější a přirozenější slovenština, maďarština, němčina, francouzština, španělština a italština. Prošli jsme text po textu.
+Nové
+• own.audio Books nově mluví slovensky, maďarsky, německy, francouzsky, španělsky a italsky, vedle angličtiny a češtiny.
 
 Opravené
 • „Naposledy použito“ v seznamu zařízení se čte správně ve všech jazycích.
