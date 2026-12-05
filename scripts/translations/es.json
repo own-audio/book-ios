@@ -457,7 +457,6 @@
   "own.audio didn't create the account.": "own.audio no ha creado la cuenta.",
   "No server? Use own.audio": "¿No tienes servidor? Usa own.audio",
   "Or connect your own server": "O conecta tu propio servidor",
-  "own.audio keeps your audiobooks for you. Upload them once and listen here.": "own.audio guarda tus audiolibros por ti. Súbelos una vez y escúchalos aquí.",
   "Public-domain books on a shared own.audio server, no account needed.": "Libros de dominio público en un servidor compartido de own.audio, sin necesidad de cuenta.",
   "Or create an account with your email.": "O crea una cuenta con tu correo electrónico.",
   "Or sign in with your email.": "O inicia sesión con tu correo electrónico.",
@@ -521,7 +520,19 @@
    "one": "Avanzar %lld segundo",
    "many": "Avanzar %lld segundos",
    "other": "Avanzar %lld segundos"
-  }
+  },
+  "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "own.audio no tiene libros propios: subes tus audiolibros desde este dispositivo o un ordenador y los escuchas en todas partes.",
+  "Add Your Audiobooks": "Añade tus audiolibros",
+  "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "own.audio no tiene libros propios: escuchas tus propios audiolibros. Súbelos una vez y sonarán en todos tus dispositivos, donde lo dejaste.",
+  "Upload from This iPhone": "Subir desde este iPhone",
+  "Upload from This iPad": "Subir desde este iPad",
+  "Upload from This Mac": "Subir desde este Mac",
+  "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Un libro cada vez: sus archivos de audio o su carpeta desde la app Archivos. El título y el autor se toman de los archivos.",
+  "Or from a computer": "O desde un ordenador",
+  "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Abre %@ en un navegador, inicia sesión con esta cuenta y, en Audiolibros, elige Añadir.",
+  "Open %@": "Abrir %@",
+  "Send Link": "Enviar enlace",
+  "Upload an Audiobook": "Subir un audiolibro"
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

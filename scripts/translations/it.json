@@ -457,7 +457,6 @@
   "own.audio didn't create the account.": "own.audio non ha creato l’account.",
   "No server? Use own.audio": "Nessun server? Usa own.audio",
   "Or connect your own server": "Oppure connetti il tuo server",
-  "own.audio keeps your audiobooks for you. Upload them once and listen here.": "own.audio conserva i tuoi audiolibri per te. Caricali una volta e ascoltali qui.",
   "Public-domain books on a shared own.audio server, no account needed.": "Libri di pubblico dominio su un server own.audio condiviso, senza account.",
   "Or create an account with your email.": "Oppure crea un account con la tua e-mail.",
   "Or sign in with your email.": "Oppure accedi con la tua e-mail.",
@@ -521,7 +520,19 @@
    "one": "Avanti di %lld secondo",
    "many": "Avanti di %lld secondi",
    "other": "Avanti di %lld secondi"
-  }
+  },
+  "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "own.audio non ha libri suoi: carichi i tuoi audiolibri da questo dispositivo o da un computer e li ascolti ovunque.",
+  "Add Your Audiobooks": "Aggiungi i tuoi audiolibri",
+  "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "own.audio non ha libri suoi: ascolti i tuoi audiolibri. Caricali una volta e riprendono su tutti i tuoi dispositivi da dove eri rimasto.",
+  "Upload from This iPhone": "Carica da questo iPhone",
+  "Upload from This iPad": "Carica da questo iPad",
+  "Upload from This Mac": "Carica da questo Mac",
+  "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Un libro alla volta: i suoi file audio o la sua cartella dall’app File. Titolo e autore vengono presi dai file.",
+  "Or from a computer": "Oppure da un computer",
+  "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Apri %@ in un browser, accedi con questo account e in Audiolibri scegli Aggiungi.",
+  "Open %@": "Apri %@",
+  "Send Link": "Invia link",
+  "Upload an Audiobook": "Carica un audiolibro"
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

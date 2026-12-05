@@ -1,6 +1,3 @@
 Nové
-• own.audio Books nově mluví slovensky, maďarsky, německy, francouzsky, španělsky a italsky, vedle angličtiny a češtiny.
-
-Opravené
-• „Naposledy použito“ v seznamu zařízení se čte správně ve všech jazycích.
-• Otázka, jestli pokračovat z jiného zařízení, je teď správně česky.
+• Nový účet own.audio ukáže, jak přidat audioknihy: nahrajte je z iPhonu nebo iPadu, nebo z počítače na webu.
+• Když už knihy máte, tlačítko Nahrát audioknihu zůstává na Domů.

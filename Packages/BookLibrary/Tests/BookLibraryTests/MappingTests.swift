@@ -63,6 +63,13 @@ struct ModelTests {
         #expect(ServerSetup.ownAudioAPIAddress("https://app.own.audio/") == "https://api.own.audio")
         #expect(ServerSetup.ownAudioAPIAddress("http://nas.local:8080") == "http://nas.local:8080")
     }
+
+    @Test("the hosted API's web app is on its own host; a server someone runs serves its own")
+    func webAddress() {
+        #expect(ServerSetup.ownAudioWebAddress(for: URL(string: "https://api.own.audio")!).absoluteString == "https://app.own.audio")
+        #expect(ServerSetup.ownAudioWebAddress(for: URL(string: "https://API-Canary.own.audio/")!).absoluteString == "https://app-canary.own.audio")
+        #expect(ServerSetup.ownAudioWebAddress(for: URL(string: "http://192.168.1.20:8099")!).absoluteString == "http://192.168.1.20:8099")
+    }
 }
 
 @Suite("Audiobookshelf records to books")

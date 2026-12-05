@@ -3033,6 +3033,52 @@
         }
       }
     },
+    "Add Your Audiobooks": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidejte své audioknihy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Hörbücher hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade tus audiolibros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez vos livres audio"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adja hozzá hangoskönyveit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi i tuoi audiolibri"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridajte svoje audioknihy"
+          }
+        }
+      }
+    },
     "Add a Book": {
       "localizations": {
         "cs": {
@@ -13586,6 +13632,52 @@
         }
       }
     },
+    "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedna kniha po druhé: její zvukové soubory nebo složka z aplikace Soubory. Název a autora doplní aplikace ze souborů."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Buch nach dem anderen: seine Audiodateien oder sein Ordner aus der Dateien-App. Titel und Autor werden aus den Dateien übernommen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un libro cada vez: sus archivos de audio o su carpeta desde la app Archivos. El título y el autor se toman de los archivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un livre à la fois : ses fichiers audio ou son dossier depuis l’app Fichiers. Le titre et l’auteur sont repris des fichiers."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egyszerre egy könyv: a hangfájljai vagy a mappája a Fájlok appból. A címet és a szerzőt az app a fájlokból tölti ki."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un libro alla volta: i suoi file audio o la sua cartella dall’app File. Titolo e autore vengono presi dai file."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedna kniha po druhej: jej zvukové súbory alebo priečinok z aplikácie Súbory. Názov a autora doplní aplikácia zo súborov."
+          }
+        }
+      }
+    },
     "One for the whole book": {
       "localizations": {
         "cs": {
@@ -13674,6 +13766,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jeden na kapitolu"
+          }
+        }
+      }
+    },
+    "Open %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ megnyitása"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť %@"
+          }
+        }
+      }
+    },
+    "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřete %@ v prohlížeči, přihlaste se tímto účtem a v Audioknihách zvolte Přidat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne %@ im Browser, melde dich mit diesem Konto an und wähle unter Hörbücher „Hinzufügen“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre %@ en un navegador, inicia sesión con esta cuenta y, en Audiolibros, elige Añadir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez %@ dans un navigateur, connectez-vous avec ce compte et, sous Livres audio, choisissez Ajouter."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyissa meg a(z) %@ oldalt böngészőben, jelentkezzen be ezzel a fiókkal, és a Hangoskönyvek alatt válassza a Hozzáadás lehetőséget."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri %@ in un browser, accedi con questo account e in Audiolibri scegli Aggiungi."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvorte %@ v prehliadači, prihláste sa týmto účtom a v Audioknihách zvoľte Pridať."
           }
         }
       }
@@ -13812,6 +13996,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alebo si účet vytvorte e-mailom."
+          }
+        }
+      }
+    },
+    "Or from a computer": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebo z počítače"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder vom Computer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O desde un ordenador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ou depuis un ordinateur"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vagy számítógépről"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppure da un computer"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alebo z počítača"
           }
         }
       }
@@ -16808,6 +17038,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vybraný"
+          }
+        }
+      }
+    },
+    "Send Link": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslat odkaz"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar enlace"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le lien"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link küldése"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia link"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslať odkaz"
           }
         }
       }
@@ -21648,6 +21924,190 @@
         }
       }
     },
+    "Upload an Audiobook": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrát audioknihu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörbuch hochladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir un audiolibro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un livre audio"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangoskönyv feltöltése"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica un audiolibro"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrať audioknihu"
+          }
+        }
+      }
+    },
+    "Upload from This Mac": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrát z tohoto Macu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von diesem Mac hochladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir desde este Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer depuis ce Mac"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feltöltés erről a Macről"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica da questo Mac"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrať z tohto Macu"
+          }
+        }
+      }
+    },
+    "Upload from This iPad": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrát z tohoto iPadu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von diesem iPad hochladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir desde este iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer depuis cet iPad"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feltöltés erről az iPadről"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica da questo iPad"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrať z tohto iPadu"
+          }
+        }
+      }
+    },
+    "Upload from This iPhone": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrát z tohoto iPhonu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von diesem iPhone hochladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir desde este iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer depuis cet iPhone"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feltöltés erről az iPhone-ról"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica da questo iPhone"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrať z tohto iPhonu"
+          }
+        }
+      }
+    },
     "Use": {
       "localizations": {
         "cs": {
@@ -23305,6 +23765,98 @@
         }
       }
     },
+    "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio nemá žádné vlastní knihy: posloucháte své vlastní audioknihy. Nahrajte je jednou a hrají na všech vašich zařízeních, tam, kde jste skončili."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio hat keine eigenen Bücher: Du hörst deine eigenen Hörbücher. Lade sie einmal hoch, dann laufen sie auf all deinen Geräten weiter, wo du aufgehört hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio no tiene libros propios: escuchas tus propios audiolibros. Súbelos una vez y sonarán en todos tus dispositivos, donde lo dejaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio n’a pas de livres à lui : vous écoutez vos propres livres audio. Importez-les une fois, ils reprennent sur tous vos appareils là où vous vous êtes arrêté."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az own.audio-nak nincsenek saját könyvei: a saját hangoskönyveit hallgatja. Töltse fel őket egyszer, és minden eszközén ott folytatódnak, ahol abbahagyta."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio non ha libri suoi: ascolti i tuoi audiolibri. Caricali una volta e riprendono su tutti i tuoi dispositivi da dove eri rimasto."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio nemá žiadne vlastné knihy: počúvate svoje vlastné audioknihy. Nahrajte ich raz a hrajú na všetkých vašich zariadeniach, tam, kde ste skončili."
+          }
+        }
+      }
+    },
+    "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio nemá žádné vlastní knihy: nahrajete své audioknihy z tohoto zařízení nebo z počítače a posloucháte je všude."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio hat keine eigenen Bücher: Du lädst deine Hörbücher von diesem Gerät oder einem Computer hoch und hörst sie überall."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio no tiene libros propios: subes tus audiolibros desde este dispositivo o un ordenador y los escuchas en todas partes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio n’a pas de livres à lui : vous importez vos livres audio depuis cet appareil ou un ordinateur, et vous les écoutez partout."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az own.audio-nak nincsenek saját könyvei: Ön tölti fel a hangoskönyveit erről az eszközről vagy számítógépről, és mindenhol hallgathatja őket."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio non ha libri suoi: carichi i tuoi audiolibri da questo dispositivo o da un computer e li ascolti ovunque."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.audio nemá žiadne vlastné knihy: nahráte svoje audioknihy z tohto zariadenia alebo z počítača a počúvate ich všade."
+          }
+        }
+      }
+    },
     "own.audio isn't taking new accounts right now.": {
       "localizations": {
         "cs": {
@@ -23347,52 +23899,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "own.audio teraz nové účty neprijíma."
-          }
-        }
-      }
-    },
-    "own.audio keeps your audiobooks for you. Upload them once and listen here.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio vaše audioknihy uchová za vás. Jednou je nahrajte a poslouchejte je tady."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio bewahrt deine Hörbücher für dich auf. Lade sie einmal hoch und hör sie hier."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio guarda tus audiolibros por ti. Súbelos una vez y escúchalos aquí."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio conserve vos livres audio pour vous. Importez-les une fois et écoutez-les ici."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Az own.audio megőrzi a hangoskönyveit. Töltse fel őket egyszer, és hallgassa őket itt."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio conserva i tuoi audiolibri per te. Caricali una volta e ascoltali qui."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "own.audio vaše audioknihy uchová za vás. Raz ich nahrajte a počúvajte ich tu."
           }
         }
       }

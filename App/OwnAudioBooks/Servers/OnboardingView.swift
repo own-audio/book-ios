@@ -89,7 +89,7 @@ struct OnboardingView: View {
             VStack(spacing: Theme.Spacing.xs) {
                 Text("No server? Use own.audio")
                     .font(.headline)
-                Text("own.audio keeps your audiobooks for you. Upload them once and listen here.")
+                Text("own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.")
                     .font(.footnote)
                     .foregroundStyle(Theme.Colors.muted)
                     .multilineTextAlignment(.center)

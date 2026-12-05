@@ -1,5 +1,3 @@
 New
-• own.audio Books now speaks Slovak, Hungarian, German, French, Spanish and Italian, as well as English and Czech.
-
-Fixed
-• "Last used" on the device list reads right in every language.
+• A new own.audio account shows how to add your audiobooks: upload them from this iPhone or iPad, or from a computer on the web.
+• Once you have books, Upload an Audiobook stays on Home.

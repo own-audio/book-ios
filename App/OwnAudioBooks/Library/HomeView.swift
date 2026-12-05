@@ -7,6 +7,7 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @State private var state: LoadState<[Shelf]> = .loading
     @State private var isShowingSettings = false
+    @State private var isImporting = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var isOnScreen = false
     /// A pause happened while Home was out of sight; the shelves are read again on return.
@@ -16,12 +17,30 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 greeting
+                if let serverId = model.activeServerId, model.canImport(serverId: serverId), !isEmptyLibrary {
+                    // Adding a book stays in sight once the library has some, not only on the
+                    // empty card.
+                    Button { isImporting = true } label: {
+                        Label("Upload an Audiobook", systemImage: "square.and.arrow.up")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, Theme.Spacing.xs)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(Theme.Colors.accent)
+                    .padding(.horizontal, Theme.Spacing.screenEdge)
+                    .accessibilityIdentifier("home.import")
+                    .sheet(isPresented: $isImporting) { ImportBookView(serverId: serverId) }
+                }
                 LoadStateView(state: state, retry: load) { shelves in
                     VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                         if shelves.isEmpty {
                             if model.isOffline {
                                 // Offline, Home shows what is on the phone; empty means nothing downloaded.
                                 ContentUnavailableView("Nothing Downloaded", systemImage: "wifi.slash", description: Text("Offline, only downloaded books are here. Turn Offline Mode off, or download books to listen with no network."))
+                            } else if let server = model.activeServer, server.kind == .ownAudio {
+                                AddBooksGuide(serverId: server.id)
+                                    .padding(.horizontal, Theme.Spacing.screenEdge)
                             } else {
                                 ContentUnavailableView("No Books Yet", systemImage: "books.vertical", description: Text("This server's library is empty."))
                             }
@@ -60,6 +79,10 @@ struct HomeView: View {
             // the lock screen, CarPlay) the request waits until Home is seen again.
             guard was && !now else { return }
             if isVisible { Task { await reload(quietly: true) } } else { shelvesStale = true }
+        }
+        .onChange(of: model.imports.active.count) { was, now in
+            // An import finished: the new book is on the server now.
+            if now < was { Task { await model.syncCatalogues(); await reload() } }
         }
         .onAppear { isOnScreen = true; reloadIfStale() }
         .onDisappear { isOnScreen = false }
@@ -127,6 +150,12 @@ struct HomeView: View {
             .foregroundStyle(Theme.Colors.muted)
         }
         .padding(.horizontal, Theme.Spacing.screenEdge)
+    }
+
+    /// Loaded, online, and nothing on any shelf: the card that says how to add books shows.
+    private var isEmptyLibrary: Bool {
+        if case .loaded(let shelves) = state { return shelves.isEmpty && !model.isOffline }
+        return false
     }
 
     static func greetingText(hour: Int = Calendar.current.component(.hour, from: Date())) -> String {

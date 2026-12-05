@@ -457,7 +457,6 @@
   "own.audio didn't create the account.": "own.audio hat das Konto nicht erstellt.",
   "No server? Use own.audio": "Kein Server? Nutze own.audio",
   "Or connect your own server": "Oder verbinde deinen eigenen Server",
-  "own.audio keeps your audiobooks for you. Upload them once and listen here.": "own.audio bewahrt deine Hörbücher für dich auf. Lade sie einmal hoch und hör sie hier.",
   "Public-domain books on a shared own.audio server, no account needed.": "Gemeinfreie Bücher auf einem gemeinsamen own.audio-Server, ohne Konto.",
   "Or create an account with your email.": "Oder erstelle ein Konto mit deiner E-Mail-Adresse.",
   "Or sign in with your email.": "Oder melde dich mit deiner E-Mail-Adresse an.",
@@ -509,7 +508,19 @@
   "Forward %lld seconds": {
    "one": "%lld Sekunde vor",
    "other": "%lld Sekunden vor"
-  }
+  },
+  "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "own.audio hat keine eigenen Bücher: Du lädst deine Hörbücher von diesem Gerät oder einem Computer hoch und hörst sie überall.",
+  "Add Your Audiobooks": "Deine Hörbücher hinzufügen",
+  "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "own.audio hat keine eigenen Bücher: Du hörst deine eigenen Hörbücher. Lade sie einmal hoch, dann laufen sie auf all deinen Geräten weiter, wo du aufgehört hast.",
+  "Upload from This iPhone": "Von diesem iPhone hochladen",
+  "Upload from This iPad": "Von diesem iPad hochladen",
+  "Upload from This Mac": "Von diesem Mac hochladen",
+  "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Ein Buch nach dem anderen: seine Audiodateien oder sein Ordner aus der Dateien-App. Titel und Autor werden aus den Dateien übernommen.",
+  "Or from a computer": "Oder vom Computer",
+  "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Öffne %@ im Browser, melde dich mit diesem Konto an und wähle unter Hörbücher „Hinzufügen“.",
+  "Open %@": "%@ öffnen",
+  "Send Link": "Link senden",
+  "Upload an Audiobook": "Hörbuch hochladen"
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

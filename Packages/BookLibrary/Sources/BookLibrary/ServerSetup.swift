@@ -73,6 +73,16 @@ public enum ServerSetup {
         }
     }
 
+    /// Where an own.audio server's web app is, for adding books from a computer: the hosted
+    /// API's is on its own host, a server someone runs serves it at its own address.
+    public static func ownAudioWebAddress(for host: URL) -> URL {
+        switch host.host(percentEncoded: false)?.lowercased() {
+        case "api.own.audio": URL(string: "https://app.own.audio")!
+        case "api-canary.own.audio": URL(string: "https://app-canary.own.audio")!
+        default: host
+        }
+    }
+
     /// Email and password through the token endpoint.
     public static func ownAudioSignIn(host: URL, email: String, password: String, device: DeviceIdentity, urlSession: URLSession) async throws -> OwnAudioSignInResult {
         try await ownAudioRecord(host: host, urlSession: urlSession) {

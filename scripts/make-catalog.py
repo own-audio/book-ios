@@ -470,11 +470,22 @@ cs = {
  "own.audio didn't create the account.": "own.audio účet nevytvořil.",
  "No server? Use own.audio": "Nemáte server? Použijte own.audio",
  "Or connect your own server": "Nebo připojte vlastní server",
- "own.audio keeps your audiobooks for you. Upload them once and listen here.": "own.audio vaše audioknihy uchová za vás. Jednou je nahrajte a poslouchejte je tady.",
  "Public-domain books on a shared own.audio server, no account needed.": "Volně dostupné knihy na sdíleném serveru own.audio, bez účtu.",
  "Or create an account with your email.": "Nebo si účet vytvořte e-mailem.",
  "Or sign in with your email.": "Nebo se přihlaste e-mailem.",
  "Sign In to own.audio": "Přihlásit se k own.audio",
+ "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "own.audio nemá žádné vlastní knihy: nahrajete své audioknihy z tohoto zařízení nebo z počítače a posloucháte je všude.",
+ "Add Your Audiobooks": "Přidejte své audioknihy",
+ "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "own.audio nemá žádné vlastní knihy: posloucháte své vlastní audioknihy. Nahrajte je jednou a hrají na všech vašich zařízeních, tam, kde jste skončili.",
+ "Upload from This iPhone": "Nahrát z tohoto iPhonu",
+ "Upload from This iPad": "Nahrát z tohoto iPadu",
+ "Upload from This Mac": "Nahrát z tohoto Macu",
+ "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Jedna kniha po druhé: její zvukové soubory nebo složka z aplikace Soubory. Název a autora doplní aplikace ze souborů.",
+ "Or from a computer": "Nebo z počítače",
+ "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Otevřete %@ v prohlížeči, přihlaste se tímto účtem a v Audioknihách zvolte Přidat.",
+ "Open %@": "Otevřít %@",
+ "Send Link": "Poslat odkaz",
+ "Upload an Audiobook": "Nahrát audioknihu",
 }
 # Plural keys: en variations (one/other) and cs (one/few/many/other).
 plurals = {

@@ -457,7 +457,6 @@
   "own.audio didn't create the account.": "own.audio účet nevytvoril.",
   "No server? Use own.audio": "Nemáte server? Použite own.audio",
   "Or connect your own server": "Alebo pripojte vlastný server",
-  "own.audio keeps your audiobooks for you. Upload them once and listen here.": "own.audio vaše audioknihy uchová za vás. Raz ich nahrajte a počúvajte ich tu.",
   "Public-domain books on a shared own.audio server, no account needed.": "Voľne dostupné knihy na zdieľanom serveri own.audio, bez účtu.",
   "Or create an account with your email.": "Alebo si účet vytvorte e-mailom.",
   "Or sign in with your email.": "Alebo sa prihláste e-mailom.",
@@ -533,7 +532,19 @@
    "few": "Dopredu o %lld sekundy",
    "many": "Dopredu o %lld sekundy",
    "other": "Dopredu o %lld sekúnd"
-  }
+  },
+  "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "own.audio nemá žiadne vlastné knihy: nahráte svoje audioknihy z tohto zariadenia alebo z počítača a počúvate ich všade.",
+  "Add Your Audiobooks": "Pridajte svoje audioknihy",
+  "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "own.audio nemá žiadne vlastné knihy: počúvate svoje vlastné audioknihy. Nahrajte ich raz a hrajú na všetkých vašich zariadeniach, tam, kde ste skončili.",
+  "Upload from This iPhone": "Nahrať z tohto iPhonu",
+  "Upload from This iPad": "Nahrať z tohto iPadu",
+  "Upload from This Mac": "Nahrať z tohto Macu",
+  "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Jedna kniha po druhej: jej zvukové súbory alebo priečinok z aplikácie Súbory. Názov a autora doplní aplikácia zo súborov.",
+  "Or from a computer": "Alebo z počítača",
+  "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Otvorte %@ v prehliadači, prihláste sa týmto účtom a v Audioknihách zvoľte Pridať.",
+  "Open %@": "Otvoriť %@",
+  "Send Link": "Poslať odkaz",
+  "Upload an Audiobook": "Nahrať audioknihu"
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

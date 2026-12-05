@@ -457,7 +457,6 @@
   "own.audio didn't create the account.": "Az own.audio nem hozta létre a fiókot.",
   "No server? Use own.audio": "Nincs szervere? Használja az own.audiót",
   "Or connect your own server": "Vagy csatlakozzon a saját szerveréhez",
-  "own.audio keeps your audiobooks for you. Upload them once and listen here.": "Az own.audio megőrzi a hangoskönyveit. Töltse fel őket egyszer, és hallgassa őket itt.",
   "Public-domain books on a shared own.audio server, no account needed.": "Közkincsnek számító könyvek egy megosztott own.audio-szerveren, fiók nélkül.",
   "Or create an account with your email.": "Vagy hozzon létre fiókot az e-mail-címével.",
   "Or sign in with your email.": "Vagy jelentkezzen be az e-mail-címével.",
@@ -509,7 +508,19 @@
   "Forward %lld seconds": {
    "one": "%lld másodperccel előre",
    "other": "%lld másodperccel előre"
-  }
+  },
+  "own.audio has no books of its own: you upload your audiobooks, from this device or a computer, and listen everywhere.": "Az own.audio-nak nincsenek saját könyvei: Ön tölti fel a hangoskönyveit erről az eszközről vagy számítógépről, és mindenhol hallgathatja őket.",
+  "Add Your Audiobooks": "Adja hozzá hangoskönyveit",
+  "own.audio has no books of its own: you listen to your own audiobooks. Upload them once and they play on all your devices, where you left off.": "Az own.audio-nak nincsenek saját könyvei: a saját hangoskönyveit hallgatja. Töltse fel őket egyszer, és minden eszközén ott folytatódnak, ahol abbahagyta.",
+  "Upload from This iPhone": "Feltöltés erről az iPhone-ról",
+  "Upload from This iPad": "Feltöltés erről az iPadről",
+  "Upload from This Mac": "Feltöltés erről a Macről",
+  "One book at a time: its audio files or its folder from the Files app. The title and author are filled in from the files.": "Egyszerre egy könyv: a hangfájljai vagy a mappája a Fájlok appból. A címet és a szerzőt az app a fájlokból tölti ki.",
+  "Or from a computer": "Vagy számítógépről",
+  "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Nyissa meg a(z) %@ oldalt böngészőben, jelentkezzen be ezzel a fiókkal, és a Hangoskönyvek alatt válassza a Hozzáadás lehetőséget.",
+  "Open %@": "%@ megnyitása",
+  "Send Link": "Link küldése",
+  "Upload an Audiobook": "Hangoskönyv feltöltése"
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

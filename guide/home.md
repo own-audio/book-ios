@@ -37,6 +37,20 @@ Pull down to reload the shelves. Pausing a book also moves it up Continue Listen
 When the app is offline, Home shows only what is on this iPhone: **Continue Listening** with
 the downloaded books you have started, and **On This Device** with every downloaded book.
 
+## An empty own.audio library
+
+own.audio has no books of its own. Until you have uploaded one, Home shows **Add Your
+Audiobooks** instead of the shelves:
+
+- **Upload from This iPhone** (or iPad, or Mac) opens [Import](importing.md): pick one book's
+  audio files, or its folder, in the Files app.
+- **Narrate an Ebook…**, if your server offers narration.
+- **Or from a computer**: **Open** takes you to your server's web app (app.own.audio on the
+  hosted service), where **Audiobooks → Add** uploads books; **Send Link** sends that address to
+  your computer.
+
+Once there are books, an **Upload an Audiobook** button stays under the greeting.
+
 ## The buttons at the top
 
 - **Server menu** (top left): appears when you have more than one server, or an Audiobookshelf

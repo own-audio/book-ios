@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-05
+
+### Added
+
+- An empty own.audio library now says how books get in: own.audio has none of its own. Home
+  shows **Add Your Audiobooks** with **Upload from This iPhone/iPad/Mac** (the Import screen),
+  Narrate if the server offers it, and the web app (app.own.audio on the hosted service, the
+  server's own address otherwise) with Open and Send Link. With books, **Upload an Audiobook**
+  stays under the greeting. The welcome screen says the same in one line. Strings in all seven
+  languages, through `scripts/make-catalog.py`.
+
 ## [1.0.4] - 2026-12-01
 
 ### Changed
