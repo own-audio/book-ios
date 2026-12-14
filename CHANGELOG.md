@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Who can listen, for the family's admin on own.audio (ported from own.audio Music). On a
+  book's page, the admin's **Share with the Family** opens a sheet of the family's members with
+  a switch each, plus Everyone and Nobody; **Who Can Listen…** opens it for a book already
+  shared, anyone's. Save shares the book first if it is the admin's and private, then, for each
+  member whose answer changed, reads `GET /api/v1/family/members/{id}/access` afresh and writes
+  `PUT /api/v1/family/members/{id}/grants` for `audiobook`: a full replace, so the member's
+  other exceptions are kept and only what differs from their default is stored. Admins,
+  turned-off and invited members are not listed (the server never restricts admins).
+  `/api/v1` on purpose: per-member grants stay off v2. Members who are not admins share with
+  the whole family as before; Audiobookshelf shows none of it. Strings in all seven languages,
+  through `scripts/make-catalog.py`.
+
 ## [1.0.5] - 2026-12-05
 
 ### Added

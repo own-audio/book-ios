@@ -29,6 +29,8 @@ public struct Member: Decodable, Sendable, Equatable, Identifiable {
     public let role: String?
     /// Invited by an admin, not signed in yet.
     public let pending: Bool?
+    /// False for someone an admin has turned off.
+    public let active: Bool?
     /// A signed link to their picture.
     public let image: String?
 

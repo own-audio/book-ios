@@ -18,6 +18,8 @@ public struct HouseholdMember: Sendable, Equatable, Identifiable {
     public let isAdmin: Bool
     /// Invited, not signed in yet.
     public let isPending: Bool
+    /// False for someone an admin has turned off.
+    public let isActive: Bool
     public let isMe: Bool
     /// For `HouseholdSource.picture`.
     public let picture: String?
@@ -87,7 +89,7 @@ extension OwnAudioSource: HouseholdSource {
                 members: members.map {
                     HouseholdMember(
                         id: $0.userId, name: $0.name, isAdmin: $0.role == "admin", isPending: $0.pending == true,
-                        isMe: $0.userId == f.me.userId, picture: $0.image
+                        isActive: $0.active != false, isMe: $0.userId == f.me.userId, picture: $0.image
                     )
                 }
                 // You first, then admins, then by name.

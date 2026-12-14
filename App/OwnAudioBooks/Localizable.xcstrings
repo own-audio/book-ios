@@ -6030,6 +6030,52 @@
         }
       }
     },
+    "Couldn't Save": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodařilo se uložit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern nicht möglich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’enregistrer"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem sikerült menteni"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile salvare"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodarilo sa uložiť"
+          }
+        }
+      }
+    },
     "Cover": {
       "localizations": {
         "cs": {
@@ -7682,6 +7728,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Všetky knihy ste už začali počúvať."
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všichni"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout le monde"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindenki"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všetci"
           }
         }
       }
@@ -12666,6 +12758,52 @@
         }
       }
     },
+    "Nobody": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikdo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niemand"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personne"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senki"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuno"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikto"
+          }
+        }
+      }
+    },
     "Nobody here yet.": {
       "localizations": {
         "cs": {
@@ -14180,6 +14318,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Originál"
+          }
+        }
+      }
+    },
+    "Other admins can always listen.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatní správci mohou poslouchat vždy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Administratoren können immer zuhören."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los demás administradores siempre pueden escucharlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les autres administrateurs peuvent toujours écouter."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A többi adminisztrátor mindig hallgathatja."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli altri amministratori possono sempre ascoltarlo."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatní správcovia môžu počúvať vždy."
           }
         }
       }
@@ -16808,6 +16992,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Úsporný režim požiada server o menší stream, ak ho vie vytvoriť (%lld kb/s na hovorené slovo bohato stačí). Len stiahnuté neprehrá nič, čo nie je v tomto zariadení."
+          }
+        }
+      }
+    },
+    "Saving shares this book with the family, for the members switched on.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po uložení bude kniha sdílená s rodinou, pro zapnuté členy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Sichern wird das Buch mit der Familie geteilt, für die eingeschalteten Mitglieder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al guardar, el libro se comparte con la familia, para los miembros activados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement partage ce livre avec la famille, pour les membres activés."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentéskor a könyv megosztásra kerül a családdal, a bekapcsolt tagok számára."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvando, il libro viene condiviso con la famiglia, per i membri attivati."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po uložení bude kniha zdieľaná s rodinou, pre zapnutých členov."
           }
         }
       }
@@ -20820,6 +21050,52 @@
         }
       }
     },
+    "There are no other members to set this for.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejsou tu další členové, pro které by to šlo nastavit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine weiteren Mitglieder, für die sich das einstellen ließe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay otros miembros para quienes ajustarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a pas d’autres membres pour qui le régler."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nincs más tag, akinek ez beállítható."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ci sono altri membri per cui impostarlo."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie sú tu ďalší členovia, pre ktorých by sa to dalo nastaviť."
+          }
+        }
+      }
+    },
     "There's already an account with this email. Sign in instead.": {
       "localizations": {
         "cs": {
@@ -22610,6 +22886,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Počas streamovania sa v tomto zariadení uchovávajú ďalšie minúty knihy, takže výpadok siete nebude počuť."
+          }
+        }
+      }
+    },
+    "Who Can Listen": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kdo to smí poslouchat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer das hören darf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quién puede escucharlo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui peut l’écouter"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ki hallgathatja"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi può ascoltarlo"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kto to smie počúvať"
+          }
+        }
+      }
+    },
+    "Who Can Listen…": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kdo to smí poslouchat…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer das hören darf …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quién puede escucharlo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui peut l’écouter…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ki hallgathatja…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi può ascoltarlo…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kto to smie počúvať…"
           }
         }
       }

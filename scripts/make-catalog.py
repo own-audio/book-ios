@@ -486,6 +486,14 @@ cs = {
  "Open %@": "Otevřít %@",
  "Send Link": "Poslat odkaz",
  "Upload an Audiobook": "Nahrát audioknihu",
+ "Who Can Listen": "Kdo to smí poslouchat",
+ "Who Can Listen…": "Kdo to smí poslouchat…",
+ "Everyone": "Všichni",
+ "Nobody": "Nikdo",
+ "There are no other members to set this for.": "Nejsou tu další členové, pro které by to šlo nastavit.",
+ "Couldn't Save": "Nepodařilo se uložit",
+ "Other admins can always listen.": "Ostatní správci mohou poslouchat vždy.",
+ "Saving shares this book with the family, for the members switched on.": "Po uložení bude kniha sdílená s rodinou, pro zapnuté členy.",
 }
 # Plural keys: en variations (one/other) and cs (one/few/many/other).
 plurals = {

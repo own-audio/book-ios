@@ -13,6 +13,7 @@ struct BookDetailView: View {
     @State private var isStarting = false
     @State private var tab: Tab = .chapters
     @State private var isConfirmingReset = false
+    @State private var isChoosingListeners = false
 
     private enum Tab: Hashable { case chapters, files, bookmarks }
 
@@ -60,13 +61,23 @@ struct BookDetailView: View {
                             Label(isFavourite ? "Remove Favorite" : "Add to Favorites", systemImage: isFavourite ? "heart.slash" : "heart")
                         }
                     }
+                    // The family's admin chooses who in the family instead of sharing with all of it.
+                    let admin = FamilyAdmin.shared.source(model, serverId: serverId)
                     if model.canShare(book, serverId: serverId) {
                         Button {
-                            setShared(book.visibility != .family)
+                            if admin != nil, book.visibility != .family { isChoosingListeners = true } else { setShared(book.visibility != .family) }
                         } label: {
                             Label(book.visibility == .family ? "Keep to Myself" : "Share with the Family", systemImage: book.visibility == .family ? "person.2.slash" : "person.2")
                         }
                         .accessibilityIdentifier("detail.share")
+                    }
+                    if admin != nil, book.visibility == .family {
+                        Button {
+                            isChoosingListeners = true
+                        } label: {
+                            Label("Who Can Listen…", systemImage: "person.2.badge.gearshape")
+                        }
+                        .accessibilityIdentifier("detail.listeners")
                     }
                     if progress?.finished == true {
                         Button { Task { await model.markFinished(book, serverId: serverId, false); await refresh() } } label: { Label("Mark as Not Finished", systemImage: "arrow.uturn.backward") }
@@ -88,6 +99,19 @@ struct BookDetailView: View {
         } message: {
             Text("The position is forgotten on every device.")
         }
+        .sheet(isPresented: $isChoosingListeners) {
+            if let admin = FamilyAdmin.shared.source(model, serverId: serverId) {
+                let shared = book.visibility == .family
+                WhoCanListenSheet(
+                    title: book.title, source: admin, kind: .audiobook,
+                    sharedIds: shared ? [book.id] : [], privateIds: shared ? [] : [book.id]
+                ) { _ in
+                    try await model.setShared(book, serverId: serverId, true)
+                    book.visibility = .family
+                }
+            }
+        }
+        .onAppear { _ = FamilyAdmin.shared.source(model, serverId: serverId) }
         .task { await load() }
         .onChange(of: model.knownProgress(book, serverId: serverId)) { _, known in if let known { progress = known } }
     }

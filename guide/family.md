@@ -19,6 +19,14 @@ own position. **Keep to Myself** takes it back. You can only share books you add
 Shared books have a people badge on their covers, and **Shared with the family** on their
 page. When you import a book you can share it straight away (**Who sees it**: **The family**).
 
+### Who can listen (the family's admin)
+
+The family's admin chooses who in the family hears a book. For the admin, **Share with the
+Family** opens **Who Can Listen**: the family's members with a switch each, and **Everyone** and
+**Nobody** to set them all. **Save** shares the book and lets only the members switched on
+listen. On a book that is already shared, yours or someone else's, **Who Can Listen…** in the
+**⋯** menu opens the same list. Other admins aren't listed: they can always listen.
+
 ## The Family screen
 
 Open **Settings**, tap your own.audio server, then **Family**. (It appears for the selected

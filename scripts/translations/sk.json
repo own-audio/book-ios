@@ -544,7 +544,15 @@
   "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Otvorte %@ v prehliadači, prihláste sa týmto účtom a v Audioknihách zvoľte Pridať.",
   "Open %@": "Otvoriť %@",
   "Send Link": "Poslať odkaz",
-  "Upload an Audiobook": "Nahrať audioknihu"
+  "Upload an Audiobook": "Nahrať audioknihu",
+  "Who Can Listen": "Kto to smie počúvať",
+  "Who Can Listen…": "Kto to smie počúvať…",
+  "Everyone": "Všetci",
+  "Nobody": "Nikto",
+  "There are no other members to set this for.": "Nie sú tu ďalší členovia, pre ktorých by sa to dalo nastaviť.",
+  "Couldn't Save": "Nepodarilo sa uložiť",
+  "Other admins can always listen.": "Ostatní správcovia môžu počúvať vždy.",
+  "Saving shares this book with the family, for the members switched on.": "Po uložení bude kniha zdieľaná s rodinou, pre zapnutých členov."
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

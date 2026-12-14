@@ -520,7 +520,15 @@
   "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Nyissa meg a(z) %@ oldalt böngészőben, jelentkezzen be ezzel a fiókkal, és a Hangoskönyvek alatt válassza a Hozzáadás lehetőséget.",
   "Open %@": "%@ megnyitása",
   "Send Link": "Link küldése",
-  "Upload an Audiobook": "Hangoskönyv feltöltése"
+  "Upload an Audiobook": "Hangoskönyv feltöltése",
+  "Who Can Listen": "Ki hallgathatja",
+  "Who Can Listen…": "Ki hallgathatja…",
+  "Everyone": "Mindenki",
+  "Nobody": "Senki",
+  "There are no other members to set this for.": "Nincs más tag, akinek ez beállítható.",
+  "Couldn't Save": "Nem sikerült menteni",
+  "Other admins can always listen.": "A többi adminisztrátor mindig hallgathatja.",
+  "Saving shares this book with the family, for the members switched on.": "Mentéskor a könyv megosztásra kerül a családdal, a bekapcsolt tagok számára."
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

@@ -532,7 +532,15 @@
   "Open %@ in a browser, sign in with this account, and under Audiobooks choose Add.": "Ouvrez %@ dans un navigateur, connectez-vous avec ce compte et, sous Livres audio, choisissez Ajouter.",
   "Open %@": "Ouvrir %@",
   "Send Link": "Envoyer le lien",
-  "Upload an Audiobook": "Importer un livre audio"
+  "Upload an Audiobook": "Importer un livre audio",
+  "Who Can Listen": "Qui peut l’écouter",
+  "Who Can Listen…": "Qui peut l’écouter…",
+  "Everyone": "Tout le monde",
+  "Nobody": "Personne",
+  "There are no other members to set this for.": "Il n’y a pas d’autres membres pour qui le régler.",
+  "Couldn't Save": "Impossible d’enregistrer",
+  "Other admins can always listen.": "Les autres administrateurs peuvent toujours écouter.",
+  "Saving shares this book with the family, for the members switched on.": "L’enregistrement partage ce livre avec la famille, pour les membres activés."
  },
  "InfoPlist": {
   "CFBundleDisplayName": "own.book",

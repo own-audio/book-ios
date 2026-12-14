@@ -543,6 +543,23 @@ public typealias ListeningStats = OwnAudioKit.ListeningStats
 public typealias MemberListening = OwnAudioKit.MemberListening
 public typealias StatsRange = OwnAudioKit.StatsRange
 
+// Who in the household may hear what, as OwnAudioKit reads and merges it.
+public typealias MemberAccess = OwnAudioKit.MemberAccess
+public typealias AccessKind = OwnAudioKit.AccessKind
+public typealias GroupState = OwnAudioKit.GroupState
+
+extension OwnAudioSource {
+    /// A member's default and exceptions; the household's admin only.
+    public func memberAccess(memberId: String) async throws -> MemberAccess {
+        try await translating { try await client.memberAccess(userId: memberId) }
+    }
+
+    /// Replaces all of the member's exceptions for `kind`; see `MemberAccess.withGroup`.
+    public func replaceGrants(memberId: String, kind: AccessKind, allow: [String], deny: [String]) async throws {
+        try await translating { try await client.replaceGrants(userId: memberId, kind: kind, allow: allow, deny: deny) }
+    }
+}
+
 extension OwnAudioSource {
     /// Deletes the account and everything it owns on the server. A refusal keeps its status:
     /// `.http(400)` for the server's last admin, `.http(403)` for an account nobody may delete.
