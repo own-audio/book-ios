@@ -1,3 +1,2 @@
 New
-• A new own.audio account shows how to add your audiobooks: upload them from this iPhone or iPad, or from a computer on the web.
-• Once you have books, Upload an Audiobook stays on Home.
+• Family sharing by person on own.audio: the family's admin chooses who can listen to each audiobook — everyone, nobody, or just some members.

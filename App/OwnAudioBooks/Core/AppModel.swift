@@ -1167,6 +1167,8 @@ final class AppModel {
     /// every minute while playing. A kill in between loses nothing: the queue is replayed at
     /// launch (`recoverUnsavedPositions`).
     private func positionReported(_ position: SpokenEngine.Position) {
+        // Something is playing: today counts as a day of listening for the rating request.
+        ReviewPromptStore.noteListening()
         guard let (serverId, bookId) = BookID.parse(position.bookId) else { return }
         let composite = position.bookId
         progress[composite] = ListeningProgress(positionMs: position.positionMs, finished: position.finished, updatedAt: position.at, devices: progress[composite]?.devices ?? [])

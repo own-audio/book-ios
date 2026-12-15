@@ -6,8 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-15
+
 ### Added
 
+- A rating request: Apple's own "Enjoying the app?" dialog, at most once per version, when the
+  app comes to the screen at least a week after its first start and after three different days
+  of listening; never on the first-run screen or under the UI tests. The first start, the days
+  and the version last asked are kept only on the device and sent nowhere; whether the dialog
+  really shows is up to iOS.
 - Who can listen, for the family's admin on own.audio (ported from own.audio Music). On a
   book's page, the admin's **Share with the Family** opens a sheet of the family's members with
   a switch each, plus Everyone and Nobody; **Who Can Listen…** opens it for a book already

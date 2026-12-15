@@ -1,4 +1,5 @@
 import BookLibrary
+import StoreKit
 import SwiftUI
 
 /// First run: add a server. After that three tabs — Home, Library, Search — with the mini
@@ -8,6 +9,8 @@ struct RootView: View {
     @State private var isShowingPlayer = false
     @State private var tab: AppTab = .home
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .app
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
 
     private enum AppTab: Hashable { case home, library, downloads, search }
 
@@ -56,6 +59,18 @@ struct RootView: View {
         }
         .onOpenURL { url in
             if let id = WidgetSnapshot.bookId(from: url) { Task { await model.play(compositeId: id) } }
+        }
+        // The rating request: a week after the first start, after three days of listening, at
+        // most once per version, when the app comes to the screen rather than in the middle of
+        // something. iOS decides whether the dialog really shows.
+        // On a cold start the app is active before it has loaded, so both together.
+        .onChange(of: scenePhase == .active && model.hasLoaded, initial: true) { _, ready in
+            guard ready,
+                  ReviewPromptStore.shouldAskNow(isOnboarding: model.servers.isEmpty) else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                requestReview()
+            }
         }
         .tint(accent.color)
         // Alerts and menus are drawn by UIKit, which takes the window's tint.

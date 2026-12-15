@@ -1,3 +1,2 @@
 Nové
-• Nový účet own.audio ukáže, jak přidat audioknihy: nahrajte je z iPhonu nebo iPadu, nebo z počítače na webu.
-• Když už knihy máte, tlačítko Nahrát audioknihu zůstává na Domů.
+• Sdílení po jednotlivých členech rodiny na own.audio: správce rodiny vybere, kdo může poslouchat kterou audioknihu — všichni, nikdo, nebo jen někteří.
