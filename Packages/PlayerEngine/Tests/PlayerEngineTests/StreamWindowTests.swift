@@ -148,6 +148,38 @@ struct StreamWindowTests {
         ], chapters: [])
     }
 
+    @Test("a whole copy that arrives mid-play does not leave the window behind")
+    func copyArrivesWhileStreaming() async throws {
+        let server = RangeServer()
+        try server.add("/files/book.m4b", fixture: "test-book.m4b", type: "audio/mp4")
+        let (engine, _) = await setUp(server)
+        engine.load(streamedBook(), at: 0, autoplay: true)
+        #expect(await wait(until: { engine.positionMs > 500 && engine.savedAheadMs != nil }, seconds: 10))
+        #expect(!engine.isPartOnDevice)
+        engine.useLocalCopy(partId: "p1", at: fixture("test-book.m4b"))
+        #expect(engine.isPartOnDevice)
+        let at = engine.positionMs
+        #expect(await wait(until: { engine.positionMs > at + 1000 }, seconds: 10))
+        #expect(engine.loadedURL?.isFileURL == false, "no switch mid-sentence")
+        #expect(engine.savedAheadMs != nil, "the window still follows the playhead")
+        engine.stop()
+    }
+
+    @Test("a stream that runs dry plays on from the whole copy")
+    func stallSwitchesToCopy() async throws {
+        let server = RangeServer()
+        try server.add("/files/book.m4b", fixture: "test-book.m4b", type: "audio/mp4")
+        server.offline = true
+        let (engine, _) = await setUp(server)
+        engine.load(streamedBook(), at: 1000, autoplay: true)
+        #expect(await wait(until: { engine.isWaitingForSignal }, seconds: 10), "nothing to play")
+        engine.useLocalCopy(partId: "p1", at: fixture("test-book.m4b"))
+        #expect(await wait(until: { engine.positionMs > 1800 }, seconds: 10), "plays from the copy, still offline")
+        #expect(engine.isPlaying && !engine.isWaitingForSignal && engine.errorMessage == nil)
+        #expect(engine.loadedURL?.isFileURL == true)
+        engine.stop()
+    }
+
     @Test("a streamed part plays through the window, fetched in Range chunks, and the window fills")
     func fills() async throws {
         let server = RangeServer()

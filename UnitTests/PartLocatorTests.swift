@@ -71,6 +71,34 @@ struct PartLocatorTests {
         #expect(model.engine.window === model.streamWindow)
     }
 
+    @Test("whole files are fetched only once the player has a reserve")
+    func reserveBeforeCaching() {
+        func ready(_ saved: Int64?, buffered: Int64 = 0, remaining: Int64 = 3_600_000, toGoOn: Bool = false) -> Bool {
+            AppModel.hasReserve(savedAheadMs: saved, bufferedAheadMs: buffered, remainingMs: remaining, lookAheadMs: 600_000, toGoOn: toGoOn)
+        }
+        #expect(!ready(0) && !ready(299_000) && ready(300_000), "half the window")
+        #expect(!ready(20_000, buffered: 180_000), "with a window, the window decides")
+        #expect(!ready(nil, buffered: 59_000) && ready(nil, buffered: 60_000), "a stream without one")
+        #expect(ready(90_000, remaining: 91_000), "saved to the end")
+        #expect(ready(150_000, toGoOn: true) && !ready(149_000, toGoOn: true), "once begun, given up below a quarter")
+    }
+
+    @Test("the file playing is fetched first, then the next, each three times at most")
+    func cachingOrder() {
+        func part(_ id: String, local: Bool = false, hls: Bool = false) -> SpokenPart {
+            SpokenPart(id: id, url: local ? url(id) : URL(string: "https://server.example/\(id)")!, durationMs: 1000, isHLS: hls)
+        }
+        func next(_ parts: [SpokenPart], at: Int64 = 0, tries: [String: Int] = [:]) -> String? {
+            AppModel.partToCache(in: BookTimeline(parts: parts), at: at, tries: tries)?.id
+        }
+        #expect(next([part("a"), part("b"), part("c")]) == "a")
+        #expect(next([part("a", local: true), part("b"), part("c")]) == "b")
+        #expect(next([part("a", local: true), part("b", local: true), part("c")]) == nil, "only one file ahead")
+        #expect(next([part("a", local: true), part("b", local: true), part("c")], at: 1500) == "c")
+        #expect(next([part("a"), part("b")], tries: ["a": 3]) == "b")
+        #expect(next([part("a", hls: true), .unresolved(id: "b", durationMs: 1000)]) == nil)
+    }
+
     @Test("offline, a partly downloaded book has its files on the phone and the others unresolved")
     func offline() async {
         let parts = await locator(downloaded: ["f1"], cached: ["f3"]).parts(

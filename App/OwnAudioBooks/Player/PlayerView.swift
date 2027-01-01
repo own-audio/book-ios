@@ -152,6 +152,11 @@ struct PlayerView: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(Theme.Colors.foreground)
                     .accessibilityIdentifier("player.noSignal")
+            } else if engine.isRestOnDevice {
+                Label("Saved on this device", systemImage: "checkmark.circle")
+                    .font(.caption2)
+                    .foregroundStyle(Theme.Colors.muted)
+                    .accessibilityIdentifier("player.savedWhole")
             } else if let saved = engine.savedAheadMs {
                 // How long the book plays on with no signal: worth knowing before the metro.
                 Label("\(saved / 60_000) min saved", systemImage: "arrow.down.circle")

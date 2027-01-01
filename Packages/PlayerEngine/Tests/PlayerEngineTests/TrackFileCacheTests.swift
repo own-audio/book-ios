@@ -45,6 +45,24 @@ struct TrackFileCacheTests {
         #expect(await mock.requestLog().count == 1)
     }
 
+    @Test("a download given up leaves nothing behind, and can be started again")
+    func cancelled() async throws {
+        let audio = try fixtureData("test-tone.m4a")
+        let mock = await MockURLProtocol.makeStubbedSession { _ in
+            .init(statusCode: 200, body: audio, headers: ["Content-Type": "audio/mp4"], pieces: 10, pieceDelay: 0.1)
+        }
+        let cache = TrackFileCache(
+            remoteURL: { _ in URL(string: "https://host.example.com/1.m4a")! }, session: mock.urlSession,
+            cacheDirectory: FileManager.default.temporaryDirectory.appendingPathComponent("cache-\(UUID().uuidString)")
+        )
+        let fetch = Task { try await cache.localURL(trackId: "1") }
+        try await Task.sleep(for: .milliseconds(300))
+        await cache.cancelDownload(trackId: "1")
+        await #expect(throws: (any Error).self) { try await fetch.value }
+        #expect(await cache.existingLocalURL(trackId: "1") == nil)
+        #expect(try await cache.localURL(trackId: "1").pathExtension == "m4a")
+    }
+
     @Test("a downloaded copy is preferred over the network")
     func prefersDownloadedCopy() async throws {
         let mock = await MockURLProtocol.makeStubbedSession { _ in .init(statusCode: 500, body: Data()) }

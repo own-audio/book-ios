@@ -253,6 +253,7 @@ cs = {
  "Download failed, try again": "Stažení selhalo, zkusit znovu",
  "Download on Wi-Fi Only": "Stahovat jen přes Wi-Fi",
  "Downloaded": "Staženo",
+ "Saved on this device": "Uloženo v tomto zařízení",
  "Downloading": "Stahuje se",
  "Downloading %lld%%": "Stahuje se %lld %%",
  "Downloading… %lld%%": "Stahuje se… %lld %%",

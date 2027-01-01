@@ -143,10 +143,7 @@ final class AppModel {
         downloads.storageRoute = storageRoute
         engine.partLocator = { [weak self] compositeId, partId in
             guard let self else { return nil }
-            let local = await self.partLocator.locate(compositeId: compositeId, fileId: partId).localURL
-            // The chain goes on whether this part was on the phone or not.
-            await self.cacheFollowingParts()
-            return local
+            return await self.partLocator.locate(compositeId: compositeId, fileId: partId).localURL
         }
         downloads.onFileReady = { [weak self] compositeId, fileId, url in
             guard let self, self.engine.book?.id == compositeId else { return }
@@ -1058,21 +1055,87 @@ final class AppModel {
         return (String(key[..<hash]), String(key[key.index(after: hash)...]))
     }
 
-    /// Streaming a book on Wi-Fi: the part after the one playing is fetched now, so it starts
-    /// from disk; the one playing is fetched a little later, once the player has its own
-    /// buffer, so the two never compete for a slow server at the start. HLS transcodes are made
-    /// per listen and are not kept.
+    /// Streaming a book on Wi-Fi, the part playing and then the one after it are fetched whole
+    /// into the listening cache once the player has a good reserve (`hasReserve`), so they don't
+    /// compete with it for a slow line — and given up if the reserve then runs low. HLS
+    /// transcodes are made per listen and are not kept.
     private func scheduleListeningCache(for book: SpokenBook) {
         listeningCacheTask?.cancel()
-        listeningCacheTask = nil
         Task { await enforceListeningCap(protecting: book) }
-        guard !network.isExpensive, !network.isConstrained else { return }
-        Task { await cacheFollowingParts() }
         listeningCacheTask = Task { [weak self] in
+            // Given up, a part is tried again when the reserve is back (a seek empties it on a
+            // fast line too), but not for ever: each try starts the file over.
+            var tries: [String: Int] = [:]
             try? await Task.sleep(for: .seconds(45))
-            guard let self, !Task.isCancelled, self.engine.book?.id == book.id else { return }
-            await self.cacheCurrentPart()
+            while !Task.isCancelled {
+                guard let self, self.engine.book?.id == book.id else { return }
+                if self.network.isConnected, !self.network.isExpensive, !self.network.isConstrained, self.hasReserveForCaching(),
+                   let part = self.engine.book.flatMap({ Self.partToCache(in: $0.timeline, at: self.engine.positionMs, tries: tries) }) {
+                    tries[part.id, default: 0] += 1
+                    if let url = await self.fetchWholeWhileReserveLasts(part, of: book.id) {
+                        // The player switches to it at the next pause or seek.
+                        if self.engine.book?.id == book.id { self.engine.useLocalCopy(partId: part.id, at: url) }
+                        continue
+                    }
+                }
+                try? await Task.sleep(for: .seconds(5))
+            }
         }
+    }
+
+    /// The part playing, else the one after it, if it streams and was not tried three times.
+    nonisolated static func partToCache(in timeline: BookTimeline, at positionMs: Int64, tries: [String: Int]) -> SpokenPart? {
+        guard let (index, _) = timeline.locate(positionMs) else { return nil }
+        return timeline.parts[index...].prefix(2).first {
+            !$0.isHLS && !$0.isUnresolved && !$0.url.isFileURL && tries[$0.id, default: 0] < 3
+        }
+    }
+
+    /// The whole part into the listening cache; nil when it failed, or was given up because the
+    /// player's reserve ran low — also that of another book started meanwhile.
+    private func fetchWholeWhileReserveLasts(_ part: SpokenPart, of compositeId: String) async -> URL? {
+        let cache = listeningCache!
+        let key = Self.cacheKey(compositeId, part.id)
+        Self.cacheLog.info("fetching part \(part.id, privacy: .public) for the cache")
+        // Its own task, so it goes on when the caller is cancelled (another book).
+        let fetch = Task { try? await cache.localURL(trackId: key) }
+        let watch = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3))
+                guard let self, !Task.isCancelled else { return }
+                if self.engine.isPlaying, !self.hasReserveForCaching(toGoOn: true) {
+                    Self.cacheLog.info("gave up part \(part.id, privacy: .public): the reserve ran low")
+                    await cache.cancelDownload(trackId: key)
+                    return
+                }
+            }
+        }
+        defer { watch.cancel() }
+        return await fetch.value
+    }
+
+    private func hasReserveForCaching(toGoOn: Bool = false) -> Bool {
+        // Played from a file, the player needs nothing of the line.
+        if engine.playsFromDevice { return true }
+        guard !engine.isLoading, !engine.isBuffering, !engine.isWaitingForSignal, let timeline = engine.book?.timeline else { return false }
+        // The window goes on into the next part; the player's own memory ends with this one.
+        var remainingMs = engine.durationMs - engine.positionMs
+        if engine.savedAheadMs == nil, let (index, offset) = timeline.locate(engine.positionMs) {
+            remainingMs = timeline.parts[index].durationMs - offset
+        }
+        return Self.hasReserve(
+            savedAheadMs: engine.savedAheadMs, bufferedAheadMs: engine.bufferedAheadMs, remainingMs: remainingMs,
+            lookAheadMs: Int64(streamWindow.lookAheadSecs * 1000), toGoOn: toGoOn
+        )
+    }
+
+    /// Enough is ready to share the line with a second download: half the look-ahead window; a
+    /// minute in the player's memory for a stream without one; or all that is left. `toGoOn`,
+    /// once it has begun: half of that.
+    nonisolated static func hasReserve(savedAheadMs: Int64?, bufferedAheadMs: Int64, remainingMs: Int64, lookAheadMs: Int64, toGoOn: Bool = false) -> Bool {
+        let ready = savedAheadMs ?? bufferedAheadMs
+        let wanted = (savedAheadMs == nil ? 60_000 : lookAheadMs / 2) / (toGoOn ? 2 : 1)
+        return ready >= min(wanted, max(0, remainingMs - 2000))
     }
 
     /// The listening cache and the look-ahead window share one cap. The window's stretches go
@@ -1088,26 +1151,6 @@ final class AppModel {
             return window.totalBytes()
         }.value
         await listeningCache.enforce(capBytes: max(0, cap - windowBytes))
-    }
-
-    /// The part after the one playing, if it streams and isn't cached yet.
-    private func cacheFollowingParts() async {
-        guard !network.isExpensive, !network.isConstrained, let book = engine.book,
-              let (index, _) = book.timeline.locate(engine.positionMs), index + 1 < book.timeline.parts.count else { return }
-        let next = book.timeline.parts[index + 1]
-        guard !next.isHLS, !next.url.isFileURL else { return }
-        if await listeningCache.existingLocalURL(trackId: Self.cacheKey(book.id, next.id)) == nil {
-            Self.cacheLog.info("fetching the next part \(next.id, privacy: .public) ahead")
-        }
-        await listeningCache.prefetch(trackId: Self.cacheKey(book.id, next.id))
-    }
-
-    private func cacheCurrentPart() async {
-        guard let book = engine.book, let (index, _) = book.timeline.locate(engine.positionMs) else { return }
-        let part = book.timeline.parts[index]
-        guard !part.isHLS, !part.url.isFileURL else { return }
-        Self.cacheLog.info("fetching the part playing \(part.id, privacy: .public) for the cache")
-        await listeningCache.prefetch(trackId: Self.cacheKey(book.id, part.id))
     }
 
     private func freshPartURL(serverId: UUID, bookId: String, partId: String) async throws -> URL {
@@ -1178,10 +1221,7 @@ final class AppModel {
             positionMs: position.positionMs, listenedMs: position.listenedMs, durationMs: engine.durationMs,
             finished: position.finished, at: position.at, closes: closes
         ), reason: position.reason)
-        guard due else {
-            Task { await cacheFollowingParts() }
-            return
-        }
+        guard due else { return }
         knownPositions.set(composite, .init(positionMs: position.positionMs, finished: position.finished, at: position.at))
         resumeStore.commit()
         if position.finished {
@@ -1189,7 +1229,7 @@ final class AppModel {
         } else if position.reason != .stop, let book = nowPlayingBook, nowPlayingServerId == serverId, book.id == bookId {
             LastBook(serverId: serverId, book: book, positionMs: position.positionMs, durationMs: engine.durationMs).save()
         }
-        Task { await flushPendingProgress(); await cacheFollowingParts() }
+        Task { await flushPendingProgress() }
     }
 
     /// The app was killed between two checkpoints: positions still queued that are newer than

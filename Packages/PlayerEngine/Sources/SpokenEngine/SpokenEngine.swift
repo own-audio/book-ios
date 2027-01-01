@@ -75,6 +75,27 @@ public final class SpokenEngine {
     /// While a part streams through the window: how much of what follows the playhead is on
     /// disk, in book time. Nil otherwise.
     public private(set) var savedAheadMs: Int64?
+    /// The part playing is whole on the phone (a download, or the app's listening cache).
+    public var isPartOnDevice: Bool {
+        guard let book, let index = currentIndex, book.timeline.parts.indices.contains(index) else { return false }
+        return book.timeline.parts[index].url.isFileURL
+    }
+    /// Everything from the part playing to the end of the book is on the phone.
+    public var isRestOnDevice: Bool {
+        guard let book, let index = currentIndex, book.timeline.parts.indices.contains(index) else { return false }
+        return book.timeline.parts[index...].allSatisfy(\.url.isFileURL)
+    }
+    /// The current item reads a file on the phone, not a stream. A copy that arrived mid-play
+    /// makes `isPartOnDevice` true before this.
+    public var playsFromDevice: Bool { loadedURL?.isFileURL == true }
+    /// What the player itself has ready after the playhead, in memory: the only reserve of a
+    /// stream that does not go through the window.
+    public var bufferedAheadMs: Int64 {
+        guard let item = player.currentItem else { return 0 }
+        let now = item.currentTime()
+        guard now.isNumeric, let range = item.loadedTimeRanges.map(\.timeRangeValue).first(where: { $0.containsTime(now) }) else { return 0 }
+        return Int64(((range.end - now).seconds * 1000).rounded())
+    }
     /// Paused because the network ran out, not by the listener: "No signal — waiting". It
     /// plays on by itself when the signal returns, unless the listener paused meanwhile.
     public private(set) var isWaitingForSignal = false
@@ -316,10 +337,11 @@ public final class SpokenEngine {
 
     /// A local copy of a part arrived (a download finished): the timeline names it from now on.
     /// A part still to come plays from it; the part playing now switches at the next pause or
-    /// seek, never mid-sentence.
+    /// seek, never mid-sentence — or when its stream runs dry, which is a gap already.
     public func useLocalCopy(partId: String, at url: URL) {
         guard let book, let index = book.timeline.index(ofPart: partId), book.timeline.parts[index].url != url else { return }
         self.book = book.replacing(partId: partId, with: url)
+        if index == currentIndex, isPlaying, isStalled || signal.isWaiting, !switchingPart, !refreshing { return switchToCopy(thenPlay: true) }
         guard index == currentIndex, !isPlaying, !switchingPart, !refreshing else { return }
         // Waiting for a signal for this very part: the copy ends the wait.
         let resumes = signal.isWaiting && signal.resumes
@@ -466,6 +488,10 @@ public final class SpokenEngine {
     /// A link that failed: one fresh link from the app, the same position again; otherwise the
     /// error is shown — the app's own words when it gave a reason (no network, say).
     private func recover(from message: String, thenPlay: Bool? = nil) async {
+        if let index = currentIndex, hasNewerCopy(index) {
+            switchToCopy(thenPlay: thenPlay ?? isPlaying)
+            return
+        }
         guard let book, let index = currentIndex, let partRefresher, !refreshing, !retriedWithFreshLink else {
             isLoading = false
             isPlaying = false
@@ -537,6 +563,28 @@ public final class SpokenEngine {
         return url.isFileURL && loadedURL != url
     }
 
+    /// The stream ran dry or failed and a whole copy is on the phone: play on from that.
+    private func switchToCopy(thenPlay: Bool) {
+        log.info("the stream gave out at \(self.positionMs, privacy: .public) ms; playing on from the copy")
+        resetSignal()
+        if thenPlay {
+            pausedAt = nil
+            playingSince = playingSince ?? Date()
+        }
+        // An item still waiting for its first bytes would keep the player from the next one.
+        let starved = player.currentItem
+        player.replaceCurrentItem(with: nil)
+        starved?.asset.cancelLoading()
+        loadPart(at: positionMs, thenPlay: thenPlay)
+    }
+
+    /// The current item reads through the window — also after the timeline names a copy of its
+    /// part, until the switch to that copy.
+    private func itemUsesWindow(key: String) -> Bool {
+        guard window != nil, let loadedURL, !loadedURL.isFileURL else { return false }
+        return loadedRoute == nil && !directOnly.contains(key)
+    }
+
     private func connectWindow() {
         window?.playerAheadSecs = forwardBufferSecs
         if let storageRoute { window?.storageRoute = storageRoute }
@@ -585,6 +633,7 @@ public final class SpokenEngine {
     private func checkSignal() {
         guard isPlaying, isStalled, !switchingPart, let book, let index = currentIndex else { return }
         let part = book.timeline.parts[index]
+        if hasNewerCopy(index) { return switchToCopy(thenPlay: true) }
         guard !part.url.isFileURL else { return }
         if usesWindow(part, key: windowKey(book.id, part.id)) {
             if windowStarvedNow { signalLost(.hold, wasPlaying: true) }
@@ -698,7 +747,9 @@ public final class SpokenEngine {
         guard let window, let book, book.timeline.parts.indices.contains(index) else { savedAheadMs = nil; return }
         let part = book.timeline.parts[index]
         let key = windowKey(book.id, part.id)
-        guard usesWindow(part, key: key) else {
+        // A copy that arrived mid-play is used from the next pause or seek. Until then the item
+        // still streams, and a window left behind would hold its reads back.
+        guard usesWindow(part, key: key) || (hasNewerCopy(index) && itemUsesWindow(key: key)) else {
             savedAheadMs = nil
             return
         }

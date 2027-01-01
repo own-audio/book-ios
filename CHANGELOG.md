@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The player says **Saved on this device** when the rest of the book is on the phone, as a
+  download or as the copy kept after streaming on Wi-Fi.
+
+### Fixed
+
+- On a slow connection, saving whole files of a streamed book no longer competes with playback
+  (ported from own.audio Podcasts). The next file used to be fetched from the first second and
+  the one playing 45 seconds later. Now the one playing goes first, then the next, each only once
+  half of **Keep Ahead** is ready (a minute, for a stream that can't be kept ahead), and a fetch
+  is given up when what is ready falls below half of that (tried three times at most).
+- A streamed file could stutter some minutes after its download had finished: the player went on
+  streaming, but what is kept ahead no longer followed it. It now does until the switch to the
+  copy, and a stream that runs dry or fails switches to the copy at once. The player is also told
+  about copies in the listening cache, not only about downloads.
+
 ## [1.0.6] - 2026-12-15
 
 ### Added

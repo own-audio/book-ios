@@ -27,6 +27,8 @@ From the top:
 - **"10 min saved"**: while a book streams, the app keeps the next minutes on the iPhone, so a
   tunnel or a gap in the signal goes unheard. This line says how much is kept. If the signal is
   gone for longer, it says **No signal — waiting** and plays on by itself when the signal returns.
+  When the rest of the book is on the iPhone, downloaded or kept after streaming on Wi-Fi, the
+  line says **Saved on this device**.
 - **Skip back** and **skip forward**, with play/pause between them. The numbers on the buttons
   are your intervals (15 and 30 seconds unless you change them in [Settings](settings.md)).
   With a keyboard, Space plays or pauses and ⌘← / ⌘→ skip (see

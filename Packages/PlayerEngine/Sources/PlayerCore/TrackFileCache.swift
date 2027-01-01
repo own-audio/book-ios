@@ -69,6 +69,11 @@ public actor TrackFileCache {
         Task { _ = try? await localURL(trackId: trackId) }
     }
 
+    /// Gives up a download in progress; whoever waits for it gets an error.
+    public func cancelDownload(trackId: String) {
+        inFlight[trackId]?.cancel()
+    }
+
     /// What the cache holds, in bytes.
     public func totalBytes() -> Int64 {
         (try? FileManager.default.contentsOfDirectory(at: cacheDirectory, includingPropertiesForKeys: [.fileSizeKey]))?
