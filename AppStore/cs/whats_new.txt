@@ -1,2 +1,6 @@
+Opraveno
+• Na pomalém připojení se streamovaná audiokniha už neseká, když aplikace na pozadí ukládá její soubory.
+• Soubor stažený během poslechu už později nezpůsobí krátký výpadek.
+
 Nové
-• Sdílení po jednotlivých členech rodiny na own.audio: správce rodiny vybere, kdo může poslouchat kterou audioknihu — všichni, nikdo, nebo jen někteří.
+• Přehrávač ukáže, že je celý zbytek knihy uložený v zařízení.

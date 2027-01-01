@@ -1,2 +1,6 @@
+Fixed
+• On a slow connection, a streamed audiobook no longer stutters while the app saves its files in the background.
+• A file you download while listening to it no longer causes a short gap later on.
+
 New
-• Family sharing by person on own.audio: the family's admin chooses who can listen to each audiobook — everyone, nobody, or just some members.
+• The player says when the rest of the book is saved on your device.

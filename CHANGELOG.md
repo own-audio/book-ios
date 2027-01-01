@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.7] - 2027-01-01
+
 ### Added
 
 - The player says **Saved on this device** when the rest of the book is on the phone, as a
